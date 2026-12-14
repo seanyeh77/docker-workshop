@@ -21,7 +21,7 @@
 
 - 最後一項就是這次的終點：一個真的能在瀏覽器打開的 todo app，而且資料刪掉 Container 也不會不見。
 
-## 3. Q1．將專案推上 GitHub 後，組員以 git clone 取得。下列哪一項會隨 clone 一起取得？
+## 3. Q1．下列哪一項會隨 clone 一起取得？
 
 講稿：
 
@@ -165,7 +165,7 @@
 
 - 這是等一下實作的四個步驟，先看全貌。
 
-## 20. Q3．將裝好 Node 的 base-container commit 成 Image node-base 後，以原本的 alpine Image 啟動的 Container 有 Node 嗎？
+## 20. Q3．以原本的 alpine Image 啟動的 Container 有 Node 嗎？
 
 講稿：
 
@@ -468,7 +468,7 @@
 
 - 請大家真的加 3 筆，等一下要用。
 
-## 55. Q4．todo app 中已新增 3 筆待辦事項。以 docker rm -f 刪除 Container，再以同一個 Image 重新啟動，資料還在嗎？
+## 55. Q4．重新啟動後，資料還在嗎？
 
 講稿：
 

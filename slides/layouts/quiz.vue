@@ -1,8 +1,9 @@
 <script setup>
 import { useSlideContext } from '@slidev/client'
 
+// setup: the situation the question is about, when it does not fit on the question line.
 // answer: index of the right option. Leave it out for a poll with no answer.
-defineProps({ chapter: String, near: Boolean, question: String, options: Array, answer: Number })
+defineProps({ chapter: String, near: Boolean, question: String, setup: String, options: Array, answer: Number })
 const { $clicks } = useSlideContext()
 </script>
 
@@ -13,6 +14,7 @@ const { $clicks } = useSlideContext()
     <div class="tb-center">
       <div class="qz-body">
         <div v-if="near" class="qz-q">{{ question }}</div>
+        <div v-if="setup" class="qz-setup">{{ setup }}</div>
         <div class="qz-opts" :class="{ five: options.length > 4 }">
           <div
             v-for="(o, i) in options"

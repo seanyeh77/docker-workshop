@@ -13,7 +13,8 @@ chapter: Warm-up
 ---
 layout: quiz
 chapter: Warm-up
-question: Q1．將專案推上 GitHub 後，組員以 git clone 取得。下列哪一項會隨 clone 一起取得？
+question: Q1．下列哪一項會隨 clone 一起取得？
+setup: 將專案推上 GitHub 後，組員以 git clone 取得。
 clicks: 1
 answer: 3
 options:

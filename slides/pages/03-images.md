@@ -51,7 +51,8 @@ items:
 ---
 layout: quiz
 chapter: Ch 3 · Building Images
-question: Q3．將裝好 Node 的 base-container commit 成 Image node-base 後，以原本的 alpine Image 啟動的 Container 有 Node 嗎？
+question: Q3．以原本的 alpine Image 啟動的 Container 有 Node 嗎？
+setup: 將裝好 Node 的 base-container commit 成 Image node-base。
 clicks: 1
 answer: 1
 options:

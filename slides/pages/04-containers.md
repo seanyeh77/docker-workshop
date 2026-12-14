@@ -254,7 +254,8 @@ takeaway: 在瀏覽器中新增 3 筆待辦事項，內容不拘。
 ---
 layout: quiz
 chapter: Ch 4 · Running Containers
-question: Q4．todo app 中已新增 3 筆待辦事項。以 docker rm -f 刪除 Container，再以同一個 Image 重新啟動，資料還在嗎？
+question: Q4．重新啟動後，資料還在嗎？
+setup: todo app 中已新增 3 筆待辦事項。以 docker rm -f 刪除 Container，再以同一個 Image 重新啟動。
 clicks: 1
 answer: 1
 options:
