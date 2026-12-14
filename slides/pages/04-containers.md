@@ -7,7 +7,7 @@ clicks: 1
 
 # 休息
 
-<TerminalTyping big :start="1" :keep="2" :cmds="[
+<TerminalTyping :start="1" :keep="2" :cmds="[
   { c: 'docker stop audience', o: 'audience' },
   { c: 'docker restart audience', o: 'audience' },
 ]" />

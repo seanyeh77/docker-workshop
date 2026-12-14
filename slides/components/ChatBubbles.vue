@@ -22,7 +22,7 @@ const { $clicks } = useSlideContext()
 .chat-row.off { opacity: 0; transform: translateY(10px); }
 .chat-row.left { align-self: flex-start; }
 .chat-row.right { align-self: flex-end; align-items: flex-end; }
-.chat-name { font-size: 20px; font-weight: 600; letter-spacing: 0.08em; color: var(--tb-mut); text-transform: uppercase; }
+.chat-name { font-size: 22px; font-weight: 600; letter-spacing: 0.08em; color: var(--tb-mut); text-transform: uppercase; }
 .chat-bubble { border: 1.5px solid var(--tb-rule); background: #f6f8f7; padding: 16px 30px; font-size: 40px; line-height: 1.45; }
 .right .chat-bubble { background: var(--tb-svc); border-color: #1a1a1a; }
 .chat-bubble :deep(code) { font-family: var(--tb-mono); font-size: 0.8em; color: #9b2c20; background: none; padding: 0; }

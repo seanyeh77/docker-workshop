@@ -37,14 +37,14 @@ const h = 190
         <polyline points="840,84 840,130 1120,130 1120,178" fill="none" stroke="#333333" stroke-width="2" />
         <polygon points="1120,190 1114,178 1126,178" fill="#333333" />
         <rect x="846" y="96" width="70" height="30" fill="#ffffff" />
-        <text x="852" y="112" dominant-baseline="central" style="font-size:22px">run</text>
+        <text x="852" y="112" dominant-baseline="central" style="font-size:24px">run</text>
       </g>
 
       <!-- container A: re-keyed on every recreate so it fades back in -->
       <g :key="'a' + gen" class="fade pop" :class="{ off: s < 1 }">
         <rect :x="A.x" :y="top" :width="A.w" :height="h" fill="#e7e7e7" stroke="#1a1a1a" stroke-width="2" />
         <text :x="A.x + 16" :y="top + 30" dominant-baseline="central" style="font-size:24px">Container A</text>
-        <text :x="A.x + A.w - 16" :y="top + 30" text-anchor="end" dominant-baseline="central" style="font-size:20px;fill:#5c5c58">{{ aStatus }}</text>
+        <text :x="A.x + A.w - 16" :y="top + 30" text-anchor="end" dominant-baseline="central" style="font-size:24px;fill:#5c5c58">{{ aStatus }}</text>
       </g>
 
       <!-- container B -->
@@ -69,12 +69,12 @@ const h = 190
         <text :x="V.x + 160" :y="top + 117" text-anchor="middle" dominant-baseline="central" style="font-size:24px">hello.txt</text>
         <line :x1="V.x + V.w" :y1="top + 117" :x2="A.x" :y2="top + 117" stroke="#333333" stroke-width="2" />
         <rect :x="V.x + V.w + 6" :y="top + 72" width="68" height="30" fill="#ffffff" />
-        <text :x="V.x + V.w + 40" :y="top + 88" text-anchor="middle" dominant-baseline="central" style="font-size:20px">mount</text>
+        <text :x="V.x + V.w + 40" :y="top + 88" text-anchor="middle" dominant-baseline="central" style="font-size:22px">mount</text>
         <rect :x="A.x + 110" :y="top + 90" width="180" height="54" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 6" />
         <text :x="A.x + 200" :y="top + 117" text-anchor="middle" dominant-baseline="central" style="font-size:24px">hello.txt</text>
       </g>
 
-      <text x="1340" y="424" text-anchor="end" style="font-size:20px;fill:#5c5c58">Step {{ s }} of 5</text>
+      <text x="1340" y="424" text-anchor="end" style="font-size:24px;fill:#5c5c58">Step {{ s }} of 5</text>
     </svg>
     <p class="caption">{{ caption }}</p>
   </div>

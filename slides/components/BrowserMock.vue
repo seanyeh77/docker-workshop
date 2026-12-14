@@ -18,10 +18,10 @@ defineProps({ url: { type: String, default: 'localhost:3000' }, items: { type: A
 .bw { width: 900px; border: 1.5px solid var(--tb-rule); background: #fff; }
 .bw-bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: #f1f4f4; border-bottom: 1.5px solid var(--tb-rule); }
 .bw-bar i { width: 14px; height: 14px; border-radius: 50%; background: #d3d9dc; }
-.bw-url { margin-left: 16px; flex: 1; background: #fff; border: 1.5px solid var(--tb-rule); padding: 4px 14px; font-family: var(--tb-mono); font-size: 20px; color: var(--tb-mut); }
+.bw-url { margin-left: 16px; flex: 1; background: #fff; border: 1.5px solid var(--tb-rule); padding: 4px 14px; font-family: var(--tb-mono); font-size: 22px; color: var(--tb-mut); }
 .bw-body { padding: 28px 36px 34px; display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
 .bw-add { display: flex; gap: 12px; font-size: 22px; }
-.bw-add span { flex: 1; border: 1.5px solid var(--tb-rule); padding: 8px 14px; color: #9aa3ab; }
+.bw-add span { flex: 1; border: 1.5px solid var(--tb-rule); padding: 8px 14px; color: var(--tb-mut); }
 .bw-add b { background: var(--tb-teal); color: #fff; padding: 8px 18px; font-weight: 500; }
 .bw-item { display: flex; align-items: center; gap: 14px; background: #f6f8f7; padding: 12px 16px; font-size: 24px; }
 .bw-item i { width: 18px; height: 18px; border: 2px solid var(--tb-ink); }

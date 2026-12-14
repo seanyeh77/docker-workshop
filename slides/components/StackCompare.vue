@@ -60,7 +60,7 @@ const accent = '#0f766e'
         </g>
       </g>
 
-      <text x="1440" y="476" text-anchor="end" style="font-size:20px;fill:#5c5c58">Step {{ s }} of 4</text>
+      <text x="1440" y="476" text-anchor="end" style="font-size:24px;fill:#5c5c58">Step {{ s }} of 4</text>
     </svg>
     <p class="caption">{{ caption }}</p>
   </div>

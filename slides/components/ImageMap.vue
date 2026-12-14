@@ -56,21 +56,23 @@ const shown = (s) => s <= props.stage
 const isNew = (s) => s === props.stage
 const height = computed(() => (props.stage >= 3 ? ROW3 + H + 8 : BOT + H + 8))
 const width = computed(() => (props.stage >= 2 ? 1560 : byId.nb.x + W + 4))
+// Stage 1 is narrow: enlarge it to 70 % of the content width.
+const shownWidth = computed(() => Math.max(1240, width.value + 12))
 </script>
 
 <template>
-  <svg class="motion" :viewBox="`-6 -6 ${width + 12} ${height + 12}`" role="img" aria-label="Images and containers built so far" :style="{ width: width + 12 + 'px' }">
+  <svg class="motion" :viewBox="`-6 -6 ${width + 12} ${height + 12}`" role="img" aria-label="Images and containers built so far" :style="{ width: shownWidth + 'px' }">
     <g v-for="(e, i) in edges" :key="'e' + i" v-show="shown(e.s)">
       <polyline :points="e.pts" fill="none" stroke="#333333" stroke-width="2" />
       <polygon :points="e.head" fill="#333333" />
       <rect :x="e.lx - 52" :y="e.ly - 18" width="104" height="36" fill="#ffffff" />
-      <text :x="e.lx" :y="e.ly" text-anchor="middle" dominant-baseline="central" style="font-size:22px;font-family:var(--tb-mono)">{{ e.label }}</text>
+      <text :x="e.lx" :y="e.ly" text-anchor="middle" dominant-baseline="central" style="font-size:24px;font-family:var(--tb-mono)">{{ e.label }}</text>
     </g>
     <g v-for="n in nodes" :key="n.id" v-show="shown(n.s)">
       <rect :x="n.x" :y="n.y" :width="w(n)" :height="H" :fill="n.img ? '#6eea9e' : '#e7e7e7'"
         :stroke="isNew(n.s) ? accent : '#1a1a1a'" :stroke-width="isNew(n.s) ? 5 : 2" />
       <text :x="n.x + w(n) / 2" :y="n.y + 36" text-anchor="middle" dominant-baseline="central" style="font-size:26px;font-family:var(--tb-mono)">{{ n.t }}</text>
-      <text :x="n.x + w(n) / 2" :y="n.y + 68" text-anchor="middle" dominant-baseline="central" style="font-size:20px;fill:#5c5c58">{{ n.k }}</text>
+      <text :x="n.x + w(n) / 2" :y="n.y + 68" text-anchor="middle" dominant-baseline="central" style="font-size:24px;fill:#5c5c58">{{ n.k }}</text>
     </g>
   </svg>
 </template>

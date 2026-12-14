@@ -14,7 +14,6 @@ const props = defineProps({
   prompt: { type: String, default: '$ ' },
   start: { type: Number, default: 0 },
   all: Boolean,
-  big: Boolean,
   dir: { type: String, default: '' },
 })
 const { $clicks } = useSlideContext()
@@ -77,21 +76,24 @@ async function show(step, animate) {
   title.value = dirAt(i, true)
 }
 
-// Fit the longest line of any step into the box: shrink the font instead of
-// letting text run past the frame. IBM Plex Mono advances 0.6em per character.
+// Fit the longest line of any step into the box: widen the box first (the CSS
+// caps it at the content width), then shrink the font instead of letting text
+// run past the frame. IBM Plex Mono advances 0.6em per character.
 const root = ref(null)
-const size = ref(props.big ? 44 : 29)
+const BASE = 29
+const PAD = 68
+const ADVANCE = 0.62
+const size = ref(BASE)
 const plain = (s) => s.replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, 'x')
 const longest = () => Math.max(
   ...props.cmds.map((x, i) => pOf(i).length + x.c.length + 2),
   ...props.cmds.flatMap((x) => (x.o ? plain(x.o).split('\n').map((l) => l.length) : [0])),
 )
+const want = Math.max(1400, Math.ceil(longest() * ADVANCE * BASE) + PAD + 8)
 function fit() {
   const el = root.value
   if (!el) return
-  const pad = props.big ? 84 : 68
-  const base = props.big ? 44 : 29
-  size.value = Math.min(base, Math.floor(((el.clientWidth - pad) / (longest() * 0.62)) * 10) / 10)
+  size.value = Math.min(BASE, Math.floor(((el.clientWidth - PAD) / (longest() * ADVANCE)) * 10) / 10)
 }
 let ro = null
 onMounted(() => {
@@ -121,8 +123,8 @@ watch($clicks, (n, o) => show(n, active.value && n === o + 1))
 </script>
 
 <template>
-  <div ref="root" class="term" :class="{ big, 'no-copy': isPresenter || isPrintMode }">
+  <div ref="root" class="term" :class="{ 'no-copy': isPresenter || isPrintMode }" :style="{ '--term-w': want + 'px' }">
     <div class="term-bar"><i /><i /><i /><span v-if="title" class="term-dir">{{ title }}</span></div>
-    <pre class="term-body" :style="{ fontSize: size + 'px' }" @mousedown="(e) => e.target.closest?.('.tcp') && e.preventDefault()" @click="copy" v-html="html" />
+    <pre class="term-body" :data-fit="size < BASE ? 'shrunk' : null" :style="{ fontSize: size + 'px' }" @mousedown="(e) => e.target.closest?.('.tcp') && e.preventDefault()" @click="copy" v-html="html" />
   </div>
 </template>

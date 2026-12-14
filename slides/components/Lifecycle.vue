@@ -23,12 +23,12 @@ const x = (i) => i * (W + G)
     <g v-for="(n, i) in nodes" :key="i" class="fade" :class="{ off: s < i }">
       <rect :x="x(i)" y="60" :width="W" height="120" :fill="n.fill" stroke="#1a1a1a" stroke-width="2" :stroke-dasharray="n.dash ? '8 6' : null" />
       <text :x="x(i) + W / 2" y="108" text-anchor="middle" dominant-baseline="central" style="font-size:28px">{{ n.t }}</text>
-      <text :x="x(i) + W / 2" y="146" text-anchor="middle" dominant-baseline="central" style="font-size:22px;fill:#5c5c58">{{ n.sub }}</text>
+      <text :x="x(i) + W / 2" y="146" text-anchor="middle" dominant-baseline="central" style="font-size:26px;fill:#5c5c58">{{ n.sub }}</text>
     </g>
     <g v-for="(c, i) in cmds" :key="'c' + i" class="fade" :class="{ off: s < i + 1 }">
       <line :x1="x(i) + W" y1="120" :x2="x(i + 1) - 12" y2="120" stroke="#333333" stroke-width="2" />
       <polygon :points="`${x(i + 1)},120 ${x(i + 1) - 12},114 ${x(i + 1) - 12},126`" fill="#333333" />
-      <text :x="x(i) + W + G / 2" y="30" text-anchor="middle" dominant-baseline="central" style="font-size:22px;font-family:var(--tb-mono)">{{ c.split(' ')[1] }}</text>
+      <text :x="x(i) + W + G / 2" y="30" text-anchor="middle" dominant-baseline="central" style="font-size:26px;font-family:var(--tb-mono)">{{ c.split(' ')[1] }}</text>
     </g>
   </svg>
 </template>
