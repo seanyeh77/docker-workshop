@@ -107,7 +107,7 @@
 .tb-main > p, .tb-main > ul, .tb-main > ol,
 .tb-group > p, .tb-group > ul, .fig-body > p { font-size: 40px; }
 .tb-note { font-size: 30px; }
-.tb-note-label { font-size: 20px; }
+.tb-note-label { font-size: 22px; }
 .deflist > div { grid-template-columns: 270px 1fr; font-size: 38px; }
 .deflist b { font-size: 35px; }
 .slidev-layout pre.slidev-code, .slidev-layout .slidev-code { font-size: 31px !important; }
